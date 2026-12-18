@@ -27,3 +27,6 @@ reset:
 	docker compose up -d postgres
 	$(MAKE) migrate
 	$(MAKE) load
+
+run:
+	docker compose exec -T postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB) < $(FILE)
