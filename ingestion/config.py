@@ -45,6 +45,7 @@ TABLES: dict[str, list[str]] = {
         "review_comment_message", "review_creation_date", "review_answer_timestamp"
     ]
 }
+
 @dataclass(frozen=True)
 class Settings:
     pg_host: str
