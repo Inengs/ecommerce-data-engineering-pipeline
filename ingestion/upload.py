@@ -34,7 +34,7 @@ def verify_upload(s3, bucket: str, key: str, expected_bytes: int) -> None:
     try:
         stuff = s3.head_object(Bucket=bucket, Key=key)
     except _AWS_ERRORS as exception:
-        raise ClientError(f"head_object for s3://{bucket}/{key} failed: {exception}") from exception
+        raise UploadError(f"head_object for s3://{bucket}/{key} failed: {exception}") from exception
 
     if stuff["ContentLength"] != expected_bytes:
         raise UploadError(
