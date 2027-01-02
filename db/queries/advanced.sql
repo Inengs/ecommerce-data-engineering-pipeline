@@ -12,7 +12,7 @@ SELECT product_id,
     RANK() OVER (ORDER BY revenue DESC) AS revenue_rank
 FROM product_revenue
 ORDER BY revenue_rank
-LIMIT BY 20;
+LIMIT 20;
 
 -- Calculate monthly sales.
 SELECT DATE_TRUNC('month', o.order_purchase_timestamp) AS sales_month,
